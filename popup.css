@@ -1,0 +1,79 @@
+:root {
+  --bg: #1f1f1f;
+  --panel: #2a2a2a;
+  --line: #3a3a3a;
+  --text: #e4e4e4;
+  --muted: #9a9a9a;
+  --accent: #5c97ff;
+}
+* { box-sizing: border-box; }
+body {
+  width: 330px;
+  margin: 0;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.4 system-ui, sans-serif;
+}
+header, .head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+header { margin-bottom: 10px; }
+h1 { font-size: 16px; margin: 0; }
+h2 { font-size: 13px; margin: 0; font-weight: 600; }
+h2 small { color: var(--muted); font-weight: 400; margin-left: 4px; }
+section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.body { margin-top: 8px; }
+section.off .body { opacity: 0.4; pointer-events: none; }
+body.off section, body.off footer .reset { opacity: 0.4; pointer-events: none; }
+.row {
+  display: grid;
+  grid-template-columns: 108px 1fr 52px;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+.row label { color: var(--muted); }
+.row output { text-align: right; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+input[type=color] {
+  width: 100%;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: none;
+}
+.switch { position: relative; width: 36px; height: 20px; flex: none; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch span {
+  position: absolute; inset: 0;
+  background: #555; border-radius: 20px; cursor: pointer; transition: background .15s;
+}
+.switch span::before {
+  content: ""; position: absolute; left: 2px; top: 2px;
+  width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s;
+}
+.switch input:checked + span { background: var(--accent); }
+.switch input:checked + span::before { transform: translateX(16px); }
+button.reset {
+  width: 100%;
+  margin-top: 6px;
+  padding: 6px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+button.reset:hover { border-color: var(--accent); }
+footer .hint { display: block; margin-top: 8px; color: var(--muted); font-size: 11px; text-align: center; }

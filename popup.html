@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>EasyEDA Dark</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>EasyEDA Dark</h1>
+    <label class="switch" title="Turn everything on/off">
+      <input type="checkbox" data-key="enabled">
+      <span></span>
+    </label>
+  </header>
+
+  <section data-section="ui">
+    <div class="head">
+      <h2>Interface <small>outer area</small></h2>
+      <label class="switch"><input type="checkbox" data-key="ui.enabled"><span></span></label>
+    </div>
+    <div class="body">
+      <div class="row"><label>Background shade</label><input type="range" min="75" max="100" data-key="ui.shade"><output></output></div>
+      <div class="row"><label>Brightness</label><input type="range" min="50" max="150" data-key="ui.brightness"><output></output></div>
+      <div class="row"><label>Contrast</label><input type="range" min="50" max="150" data-key="ui.contrast"><output></output></div>
+      <div class="row"><label>Saturation</label><input type="range" min="0" max="200" data-key="ui.saturation"><output></output></div>
+      <div class="row"><label>Sepia</label><input type="range" min="0" max="100" data-key="ui.sepia"><output></output></div>
+      <div class="row"><label>Grayscale</label><input type="range" min="0" max="100" data-key="ui.grayscale"><output></output></div>
+      <button class="reset" data-reset="ui">Reset interface</button>
+    </div>
+  </section>
+
+  <section data-section="canvas">
+    <div class="head">
+      <h2>Canvas <small>drawing area</small></h2>
+      <label class="switch"><input type="checkbox" data-key="canvas.enabled"><span></span></label>
+    </div>
+    <div class="body">
+      <div class="row"><label>Background</label><input type="color" data-key="canvas.bg"><output></output></div>
+      <div class="row"><label>Grid</label><input type="color" data-key="canvas.grid"><output></output></div>
+      <div class="row"><label title="Lower makes lines more vivid; higher makes them softer">Line lightness</label><input type="range" min="60" max="88" data-key="canvas.lightness"><output></output></div>
+      <div class="row"><label>Brightness</label><input type="range" min="50" max="150" data-key="canvas.brightness"><output></output></div>
+      <div class="row"><label>Contrast</label><input type="range" min="50" max="150" data-key="canvas.contrast"><output></output></div>
+      <div class="row"><label>Saturation</label><input type="range" min="0" max="200" data-key="canvas.saturation"><output></output></div>
+      <div class="row"><label>Sepia</label><input type="range" min="0" max="100" data-key="canvas.sepia"><output></output></div>
+      <div class="row"><label>Grayscale</label><input type="range" min="0" max="100" data-key="canvas.grayscale"><output></output></div>
+      <button class="reset" data-reset="canvas">Reset canvas</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <h2>Hide "Online Chat" button</h2>
+      <label class="switch"><input type="checkbox" data-key="hideChat"><span></span></label>
+    </div>
+  </section>
+
+  <footer>
+    <button class="reset" data-reset="all">Reset all</button>
+    <span class="hint">Settings are saved in the browser</span>
+  </footer>
+
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
